@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zenite — Soluções personalizadas de tecnologia e IA para empresas</title>
+<meta name="description" content="Desenvolvemos soluções personalizadas de tecnologia para empresas: inteligência artificial, automações, sistemas, SaaS e integrações sob medida.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF; --bg2:#F1F5FF; --card:#FFFFFF; --line:#DCE5F7;
+    --txt:#12264F; --mut:#55678A; --acc:#245CFF; --acc2:#245CFF; --warn:#245CFF; --navy:#12264F;
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;line-height:1.55;overflow-x:hidden;font-size:16px}
+  h1,h2,h3{color:var(--navy);font-family:'Space Grotesk','Inter',sans-serif;line-height:1.12;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0;position:relative}
+  .eyebrow{font-family:'Space Grotesk';font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .eyebrow b{color:#9DB0D6;font-weight:500}
+  h2{font-size:clamp(26px,7vw,40px);margin-bottom:14px}
+  .lead{color:var(--mut);max-width:620px}
+
+  /* botões */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:600;font-size:16px;transition:transform .15s,box-shadow .2s,background .2s;border:1px solid transparent;cursor:pointer;text-align:center}
+  .btn:active{transform:scale(.98)}
+  .btn-p{background:var(--acc);color:#fff;box-shadow:0 8px 24px -8px rgba(36,92,255,.55)}
+  .btn-p:hover{background:#1B4FE6;box-shadow:0 10px 30px -6px rgba(36,92,255,.65)}
+  .btn-s{border-color:var(--line);background:#fff;color:var(--navy)}
+  .btn-s:hover{border-color:var(--acc2)}
+  .btn-block{width:100%}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo img{display:block;height:30px;width:auto}
+  .logo{font-family:'Space Grotesk';font-weight:700;font-size:20px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+  .logo i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:inline-block}
+  .nav ul{display:none;list-style:none;gap:26px;color:var(--mut);font-size:14px}
+  .nav ul a:hover{color:var(--txt)}
+
+  /* hero */
+  .hero{padding:44px 0 56px;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:-20% -30% auto -30%;height:520px;background:radial-gradient(closest-side,rgba(36,92,255,.13),transparent 70%),radial-gradient(closest-side at 75% 60%,rgba(36,92,255,.08),transparent 70%);pointer-events:none}
+  .tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-size:13px;color:var(--mut);margin-bottom:20px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(36,92,255,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(36,92,255,0)}100%{box-shadow:0 0 0 0 rgba(36,92,255,0)}}
+  .hero h1{font-size:clamp(34px,10vw,60px);margin-bottom:18px;position:relative}
+  .hero h1 em{font-style:normal;color:var(--acc)}
+  .hero p.lead{font-size:17px;margin-bottom:28px;position:relative}
+  .cta-row{display:flex;flex-direction:column;gap:12px;position:relative}
+  .note{font-size:13px;color:var(--mut);margin-top:14px}
+
+  /* faixa de stack */
+  .strip{border-block:1px solid var(--line);background:var(--bg2);padding:18px 0;overflow:hidden}
+  .strip small{display:block;text-align:center;color:var(--mut);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+  .marq{display:flex;gap:36px;width:max-content;animation:mq 26s linear infinite;font-family:'Space Grotesk';font-weight:600;color:#8DA0C8;font-size:18px;white-space:nowrap}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* cards */
+  .grid{display:grid;gap:14px;margin-top:30px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative;transition:border-color .2s,transform .2s}
+  .card{box-shadow:0 8px 28px -18px rgba(18,38,79,.25)}
+  .card:hover{border-color:#9DB6F5}
+  .bub i{width:12px;height:12px;border-radius:50%;background:var(--acc);display:block}
+  .num{font-family:'Space Grotesk';font-size:13px;color:var(--acc2);font-weight:600;margin-bottom:12px;display:block}
+  .card h3{font-size:20px;margin-bottom:8px}
+  .card p{color:var(--mut);font-size:15px}
+  .chip{display:inline-block;font-size:11px;letter-spacing:.08em;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(36,92,255,.09);color:var(--acc);margin-bottom:14px;font-family:'Space Grotesk'}
+  .chip.b{background:var(--navy);color:#fff}
+  .chip.w{background:rgba(36,92,255,.09);color:var(--acc)}
+  .card ul{list-style:none;margin-top:14px;display:grid;gap:8px}
+  .card li{font-size:14px;color:#3A4D74;padding-left:22px;position:relative}
+  .card li:before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:3px;background:var(--acc)}
+
+  /* demo ao vivo */
+  .demo{background:var(--bg2);border-block:1px solid var(--line)}
+  .phone{max-width:420px;margin:30px auto 0;background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(36,92,255,.35)}
+  .ph-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+  .ph-top b{color:var(--txt);font-weight:600}
+  .rec{display:flex;align-items:center;gap:6px;color:var(--acc);font-size:12px}
+  .chat{padding:16px;display:flex;flex-direction:column;gap:10px;min-height:340px}
+  .msg{max-width:84%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.45;opacity:0;transform:translateY(8px);animation:in .45s forwards}
+  .msg.l{background:#EEF2FB;border-bottom-left-radius:4px;align-self:flex-start}
+  .msg.a{background:var(--acc);color:#fff;border:1px solid var(--acc);border-bottom-right-radius:4px;align-self:flex-end}
+  .msg small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:3px;font-family:'Space Grotesk'}
+  .msg.a small{color:rgba(255,255,255,.75)}
+  @keyframes in{to{opacity:1;transform:none}}
+  .disc{text-align:center;font-size:12px;color:var(--mut);margin-top:14px}
+
+  /* jornada */
+  .flow{margin-top:30px;display:grid;gap:0;position:relative}
+  .step{display:grid;grid-template-columns:44px 1fr;gap:16px;padding-bottom:26px;position:relative}
+  .step:not(:last-child):before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:linear-gradient(#245CFF,transparent)}
+  .bub{width:44px;height:44px;border-radius:13px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;color:var(--acc)}
+  .step h3{font-size:18px;margin:4px 0 4px}
+  .step p{font-size:14px;color:var(--mut)}
+
+  /* método */
+  .phase .when{font-size:12px;color:var(--warn);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;display:block}
+
+  /* sobre */
+  .about{display:grid;gap:22px;align-items:center}
+  .avatar{width:100%;max-width:260px;aspect-ratio:1/1;border-radius:26px;border:1px solid var(--line);overflow:hidden;box-shadow:0 24px 50px -28px rgba(18,38,79,.45)}
+  .avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+  .about p{color:var(--mut);margin-bottom:12px}
+
+
+  /* clientes */
+  .clients{margin-top:56px}
+  .clients h3{font-size:18px;text-align:center;margin-bottom:22px}
+  .cl-view{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .cl-track{display:flex;width:max-content;animation:cl 28s linear infinite}
+  .cl-view:hover .cl-track{animation-play-state:paused}
+  .cl-item{width:176px;height:84px;margin:0 14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .cl-item img{max-width:150px;max-height:62px;width:auto;height:auto;display:block}
+  @keyframes cl{to{transform:translateX(-50%)}}
+
+  /* faq */
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+  summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font-size:22px;color:var(--acc);transition:transform .2s;flex-shrink:0}
+  details[open] summary:after{transform:rotate(45deg)}
+  details p{padding:0 20px 18px;color:var(--mut);font-size:15px}
+
+  /* cta final */
+  .final{text-align:center;overflow:hidden}
+  .final:before{content:"";position:absolute;inset:auto -20% -40% -20%;height:420px;background:radial-gradient(closest-side,rgba(36,92,255,.10),transparent 70%);pointer-events:none}
+  .final .box{background:linear-gradient(160deg,#F4F8FF,#E9F0FF);border:1px solid var(--line);border-radius:26px;padding:40px 22px;position:relative}
+  .final h2{margin-bottom:12px}
+  .final .cta-row{margin-top:26px;max-width:380px;margin-inline:auto}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 40px;color:var(--mut);font-size:14px}
+  footer .cols{display:grid;gap:22px;margin-top:18px}
+  footer h4{color:var(--txt);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;font-family:'Space Grotesk'}
+  footer a{display:block;padding:4px 0}
+  footer a:hover{color:var(--acc)}
+  footer h4{color:var(--navy)}
+
+  /* barra fixa mobile */
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+  .rv.on{opacity:1;transform:none}
+
+  /* desktop */
+  @media(min-width:768px){
+    section{padding:96px 0}
+    .nav ul{display:flex}
+    .cta-row{flex-direction:row}
+    .hero{padding:90px 0 100px}
+    .grid.g3{grid-template-columns:repeat(3,1fr)}
+    .grid.g2{grid-template-columns:repeat(2,1fr)}
+    .about{grid-template-columns:260px 1fr;gap:44px}
+    footer .cols{grid-template-columns:2fr 1fr 1fr}
+    .flow{grid-template-columns:repeat(5,1fr);gap:14px}
+    .step{grid-template-columns:1fr;padding:0}
+    .step:not(:last-child):before{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.msg{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#topo" class="logo"><img src="logo-horizontal.svg" alt="Zenite" height="34"></a>
+    <ul>
+      <li><a href="#solucoes">Soluções</a></li>
+      <li><a href="#metodo">Método</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#faq">Perguntas</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="tag"><span class="dot"></span>Tecnologia sob medida para empresas</span>
+    <h1>Soluções de tecnologia <em>feitas para a sua empresa</em>, do jeito que ela trabalha.</h1>
+    <p class="lead">Desenvolvemos inteligência artificial, automações, sistemas e plataformas personalizadas para resolver o problema real da sua operação, seja ele qual for.</p>
+    <div class="cta-row">
+      <a class="btn btn-p" href="https://cal.com/zenite/60min" target="_blank" rel="noopener">Agendar consultoria gratuita →</a>
+      <a class="btn btn-s" href="#solucoes">Ver o que desenvolvemos</a>
+    </div>
+    <p class="note">Consultoria estratégica de 30 minutos, gratuita e sem compromisso.</p>
+  </div>
+</section>
+
+<!-- STACK -->
+<div class="strip">
+  <small>Tecnologias com que desenvolvemos</small>
+  <div class="marq" aria-hidden="true">
+    <span>Meta Ads</span><span>Google Ads</span><span>WhatsApp</span><span>n8n</span><span>OpenAI</span><span>Supabase</span><span>React</span><span>TypeScript</span>
+    <span>Meta Ads</span><span>Google Ads</span><span>WhatsApp</span><span>n8n</span><span>OpenAI</span><span>Supabase</span><span>React</span><span>TypeScript</span>
+  </div>
+</div>
+
+<!-- 01 GANHO -->
+<section id="ganho">
+  <div class="wrap">
+    <div class="eyebrow">Por que sob medida</div>
+    <h2>Quando a ferramenta pronta não resolve.</h2>
+    <p class="lead">Todo negócio tem processos que não cabem em um software de prateleira.</p>
+    <div class="grid g3">
+      <div class="card rv"><h3>Trabalho manual que se repete</h3><p>Tarefas que consomem horas da sua equipe todos os dias. A gente automatiza, com IA quando faz sentido, para o time cuidar do que importa.</p></div>
+      <div class="card rv"><h3>Sistemas que não conversam</h3><p>Planilhas, ferramentas e canais espalhados. A gente integra tudo e cria o sistema que falta para a informação fluir sozinha.</p></div>
+      <div class="card rv"><h3>Ideia que não sai do papel</h3><p>Você sabe o que precisa, mas não tem quem construa. A gente desenha e desenvolve a solução do começo ao fim.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 AO VIVO -->
+<section class="demo" id="ao-vivo">
+  <div class="wrap">
+    <div class="eyebrow">Na prática</div>
+    <h2>Inteligência artificial trabalhando no dia a dia.</h2>
+    <p class="lead">Exemplo de um assistente de IA interno, criado sob medida para uma operação.</p>
+    <div class="phone" id="phone">
+      <div class="ph-top"><span><b>Assistente IA</b> · online</span><span class="rec"><span class="dot"></span>ao vivo</span></div>
+      <div class="chat" id="chat"></div>
+    </div>
+    <p class="disc">Demonstração ilustrativa: mensagens simuladas.</p>
+  </div>
+</section>
+
+<!-- 03 SOLUÇÕES -->
+<section id="solucoes">
+  <div class="wrap">
+    <div class="eyebrow">Soluções</div>
+    <h2>Tecnologia personalizada, do tamanho do seu problema.</h2>
+    <p class="lead">Cada projeto nasce do que a sua empresa precisa. Estas são as frentes em que mais desenvolvemos.</p>
+    <div class="grid g3">
+      <div class="card rv"><span class="chip b">INTELIGÊNCIA ARTIFICIAL</span><h3>IAs sob medida</h3><p>Agentes e assistentes treinados para a rotina da sua empresa, em qualquer área.</p><ul><li>Atendimento, análise e geração de documentos</li><li>Assistentes internos para o time</li><li>Conectadas aos seus dados e sistemas</li></ul></div>
+      <div class="card rv"><span class="chip">AUTOMAÇÃO</span><h3>Automação de processos</h3><p>Tarefas repetitivas rodando sozinhas, com menos erro e mais tempo para a equipe.</p><ul><li>Fluxos entre áreas e ferramentas</li><li>Rotinas, alertas e relatórios automáticos</li><li>Menos retrabalho no dia a dia</li></ul></div>
+      <div class="card rv"><span class="chip w">SISTEMAS</span><h3>Sistemas e painéis internos</h3><p>O sistema que a sua operação precisa, no formato que ela precisa.</p><ul><li>Gestão, cadastros e controles</li><li>Painéis com os números que importam</li><li>Acesso por perfil de usuário</li></ul></div>
+      <div class="card rv"><span class="chip w">SAAS</span><h3>SaaS e plataformas</h3><p>Do conceito ao produto no ar, pronto para ser usado por clientes.</p><ul><li>Plataformas web completas</li><li>Cobrança, contas e permissões</li><li>Evolução contínua do produto</li></ul></div>
+      <div class="card rv"><span class="chip">INTEGRAÇÕES</span><h3>Integrações e dados</h3><p>Conectamos as ferramentas que você já usa para os dados deixarem de ficar isolados.</p><ul><li>APIs, WhatsApp e sistemas de terceiros</li><li>Migração e organização de dados</li><li>Fonte única de informação</li></ul></div>
+      <div class="card rv"><span class="chip">CAPTAÇÃO E CRM</span><h3>Captação, CRM e vendas</h3><p>Quando o desafio é comercial, também construímos essa parte: campanhas, CRM e IAs de atendimento.</p><ul><li>Captação de clientes</li><li>CRM sob medida</li><li>IA de atendimento e follow up</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 MÉTODO -->
+<section id="metodo">
+  <div class="wrap">
+    <div class="eyebrow">Método</div>
+    <h2>Três fases, da ideia à solução rodando.</h2>
+    <div class="grid g3">
+      <div class="card phase rv"><span class="when">Diagnóstico</span><h3>Entender sua operação</h3><p>Mapeamos o seu processo, onde ele trava e o que a tecnologia pode resolver primeiro.</p></div>
+      <div class="card phase rv"><span class="when">Construção</span><h3>Colocar no ar</h3><p>Desenvolvemos a solução e integramos com as ferramentas e os sistemas que você já tem.</p></div>
+      <div class="card phase rv"><span class="when">Acompanhamento</span><h3>Ajustar e evoluir</h3><p>Acompanhamos o uso, corrigimos o que for preciso e evoluímos o que está funcionando.</p></div>
+    </div>
+    <div class="card rv" style="margin-top:14px;border-color:#9DB6F5;background:var(--bg2)">
+      <h3 style="color:var(--navy)">Só construímos o que faz sentido para o seu negócio.</h3>
+      <p>Antes de qualquer projeto, a gente avalia se aquela solução resolve um problema real da sua operação.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 SOBRE -->
+<section id="sobre" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">Quem sou eu</div>
+    <div class="about">
+      <div class="avatar"><img src="lucas-silva.jpg" alt="Lucas Silva" width="900" height="900"></div>
+      <div>
+        <h2>Lucas Silva</h2>
+        <p>Atuo com tecnologia e marketing digital para empresas. Comecei no mercado automotivo, onde construí e testei na prática captação de clientes, CRM, qualificação e treinamento comercial para lojas em todo o Brasil.</p>
+        <p>Hoje desenvolvo soluções personalizadas de tecnologia e inteligência artificial para empresas de diferentes segmentos.</p>
+        <a class="btn btn-s" href="https://www.linkedin.com/in/ilucasmkt/" target="_blank" rel="noopener" style="margin-top:8px">Ver perfil no LinkedIn →</a>
+      </div>
+    </div>
+    <div class="clients">
+      <h3>Empresas com quem já trabalhamos</h3>
+      <div class="cl-view"><div class="cl-track"><div class="cl-item"><img src="clientes/auto-sete.svg" alt="Auto Sete Cars" loading="lazy"></div><div class="cl-item"><img src="clientes/lt.svg" alt="LT Restaurante e Lanches" loading="lazy"></div><div class="cl-item"><img src="clientes/umami.svg" alt="Umami" loading="lazy"></div><div class="cl-item"><img src="clientes/pro.svg" alt="PRO Veículos" loading="lazy"></div><div class="cl-item"><img src="clientes/up.svg" alt="UP" loading="lazy"></div><div class="cl-item"><img src="clientes/auto-sete.svg" alt="Auto Sete Cars" loading="lazy"></div><div class="cl-item"><img src="clientes/lt.svg" alt="LT Restaurante e Lanches" loading="lazy"></div><div class="cl-item"><img src="clientes/umami.svg" alt="Umami" loading="lazy"></div><div class="cl-item"><img src="clientes/pro.svg" alt="PRO Veículos" loading="lazy"></div><div class="cl-item"><img src="clientes/up.svg" alt="UP" loading="lazy"></div><div class="cl-item"><img src="clientes/auto-sete.svg" alt="Auto Sete Cars" loading="lazy"></div><div class="cl-item"><img src="clientes/lt.svg" alt="LT Restaurante e Lanches" loading="lazy"></div><div class="cl-item"><img src="clientes/umami.svg" alt="Umami" loading="lazy"></div><div class="cl-item"><img src="clientes/pro.svg" alt="PRO Veículos" loading="lazy"></div><div class="cl-item"><img src="clientes/up.svg" alt="UP" loading="lazy"></div><div class="cl-item"><img src="clientes/auto-sete.svg" alt="Auto Sete Cars" loading="lazy"></div><div class="cl-item"><img src="clientes/lt.svg" alt="LT Restaurante e Lanches" loading="lazy"></div><div class="cl-item"><img src="clientes/umami.svg" alt="Umami" loading="lazy"></div><div class="cl-item"><img src="clientes/pro.svg" alt="PRO Veículos" loading="lazy"></div><div class="cl-item"><img src="clientes/up.svg" alt="UP" loading="lazy"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow">Perguntas</div>
+    <h2>O que perguntam antes de conversar.</h2>
+    <details><summary>Preciso de um projeto grande para começar?</summary><p>Não. Dá para começar pelo problema mais urgente, com uma solução enxuta, e ir ampliando conforme a operação evolui.</p></details>
+    <details><summary>Vou precisar trocar as ferramentas que uso hoje?</summary><p>Na maioria dos casos, não. A gente integra com os sistemas, planilhas e ferramentas que você já usa. Quando nada disso serve, construímos o que falta.</p></details>
+    <details><summary>A IA funciona para a minha área?</summary><p>Funciona quando existe um processo claro para ela executar. Na consultoria a gente avalia o seu caso e diz com honestidade se a IA é a melhor saída ou se outra solução resolve melhor.</p></details>
+    <details><summary>Vocês atendem qualquer segmento?</summary><p>Sim. Desenvolvemos soluções para empresas de diferentes áreas, não só para o comercial. Na consultoria estratégica a gente entende o seu caso e confirma como podemos ajudar.</p></details>
+    <details><summary>Quanto custa?</summary><p>Depende do que entra no projeto. O valor é apresentado depois do diagnóstico, de forma clara e sem surpresa.</p></details>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final">
+  <div class="wrap">
+    <div class="box">
+      <h2>Vamos ver que solução a sua empresa precisa?</h2>
+      <p class="lead" style="margin-inline:auto">Agende sua consultoria estratégica gratuita de 30 minutos e conte o que a sua empresa precisa resolver. A gente mostra como a tecnologia pode ajudar.</p>
+      <div class="cta-row">
+        <a class="btn btn-p btn-block" href="https://cal.com/zenite/60min" target="_blank" rel="noopener">Agendar consultoria gratuita →</a>
+      </div>
+      <p class="note">Agenda limitada por semana para manter a qualidade do atendimento.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#topo" class="logo"><img src="logo-horizontal.svg" alt="Zenite" height="38"></a>
+    <p style="margin-top:10px;max-width:420px">Soluções personalizadas de tecnologia e inteligência artificial para empresas.</p>
+    <div class="cols">
+      <div></div>
+      <div><h4>Soluções</h4><a href="#solucoes">IAs sob medida</a><a href="#solucoes">Automação de processos</a><a href="#solucoes">Sistemas e painéis</a><a href="#solucoes">SaaS e plataformas</a></div>
+      <div><h4>Contato</h4><a href="https://cal.com/zenite/60min" target="_blank" rel="noopener">Agendar consultoria</a><a href="https://www.linkedin.com/in/ilucasmkt/" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>
+    <p style="margin-top:26px;font-size:12px">© 2026 Zenite. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+
+<script>
+  // reveal ao rolar
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+  },{threshold:.12}) : null;
+  document.querySelectorAll('.rv').forEach(function(el){ io ? io.observe(el) : el.classList.add('on'); });
+
+  // demo de conversa (simulada)
+  var script = [
+    ['l','Equipe','Quantos pedidos ficaram pendentes essa semana?'],
+    ['a','Assistente IA','São 12 pedidos pendentes, 4 deles atrasados. Quer ver quais são?'],
+    ['l','Equipe','Sim. E já avisa os responsáveis pelos atrasados.'],
+    ['a','Assistente IA','Feito. Os 4 responsáveis foram avisados e o painel já está atualizado.'],
+    ['l','Equipe','Ótimo. Gera o resumo para a reunião de amanhã?'],
+    ['a','Assistente IA','Resumo pronto, com pendências, atrasos e próximos passos. Posso enviar para o grupo?']
+  ];
+  var chat = document.getElementById('chat'), played = false;
+  function play(){
+    if(played) return; played = true;
+    script.forEach(function(m,i){
+      setTimeout(function(){
+        var d = document.createElement('div');
+        d.className = 'msg ' + m[0];
+        d.innerHTML = '<small>' + m[1] + '</small>' + m[2];
+        chat.appendChild(d);
+      }, i*1400);
+    });
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ play(); o.disconnect(); } },{threshold:.3}).observe(document.getElementById('phone'));
+  } else play();
+</script>
+</body>
+</html>
